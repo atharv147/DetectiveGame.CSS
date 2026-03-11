@@ -1,0 +1,708 @@
+:root {
+    --bg: #0c0b0e;
+    --panel: #13111a;
+    --card: #1a1825;
+    --gold: #c9a84c;
+    --red: #c0392b;
+    --green: #27ae60;
+    --text: #d4c9a8;
+    --dim: #7a7060;
+    --border: #2e2a3a;
+    --accent: #8b5cf6
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+body {
+    font-family: 'Courier Prime', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: .5
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100
+}
+
+.logo {
+    font-family: 'Special Elite', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-right: auto;
+    letter-spacing: 2px
+}
+
+.logo span {
+    color: var(--dim)
+}
+
+.tab {
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-family: 'Courier Prime', monospace;
+    font-size: .85rem;
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: .2s;
+    letter-spacing: 1px
+}
+
+.tab:hover,
+.tab.active {
+    color: var(--gold);
+    background: rgba(201, 168, 76, .08)
+}
+
+.score-badge {
+    margin-left: auto;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .85rem;
+    color: var(--gold)
+}
+
+.page {
+    display: none;
+    padding: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeIn .3s ease
+}
+
+.page.active {
+    display: block
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.case-banner {
+    background: linear-gradient(135deg, #1a1825, #0c0b0e);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden
+}
+
+.case-banner::after {
+    content: 'CLASSIFIED';
+    position: absolute;
+    right: -20px;
+    top: 20px;
+    background: var(--red);
+    color: #fff;
+    font-size: .65rem;
+    padding: 4px 30px;
+    transform: rotate(35deg);
+    letter-spacing: 3px
+}
+
+.case-banner h1 {
+    font-family: 'Special Elite', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 8px
+}
+
+.case-banner p {
+    color: var(--dim);
+    line-height: 1.7;
+    font-size: .9rem
+}
+
+.case-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap
+}
+
+.meta-tag,
+.badge-new {
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: .75rem
+}
+
+.meta-tag {
+    background: rgba(201, 168, 76, .1);
+    border: 1px solid rgba(201, 168, 76, .3);
+    color: var(--gold)
+}
+
+.badge-new {
+    background: rgba(192, 57, 43, .2);
+    color: var(--red);
+    border: 1px solid var(--red)
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #0c0b0e;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: 'Courier Prime', monospace;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: .2s
+}
+
+.btn:hover {
+    filter: brightness(1.15)
+}
+
+.btn-outline {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold)
+}
+
+.btn-outline:hover {
+    background: rgba(201, 168, 76, .1)
+}
+
+.btn-danger {
+    background: var(--red);
+    color: #fff
+}
+
+.progress-bar {
+    background: var(--border);
+    border-radius: 10px;
+    height: 8px;
+    margin: 12px 0
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--gold), #e5b94c);
+    transition: width .5s ease
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+}
+
+@media(max-width:640px) {
+    .grid2 {
+        grid-template-columns: 1fr
+    }
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    transition: .2s
+}
+
+.card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(201, 168, 76, .07)
+}
+
+.card-title {
+    font-family: 'Special Elite', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 10px
+}
+
+.section-title {
+    font-family: 'Special Elite', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin: 24px 0 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px
+}
+
+.clue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px
+}
+
+.clue-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+    overflow: hidden
+}
+
+.clue-card.locked {
+    filter: grayscale(.8);
+    opacity: .5;
+    cursor: default
+}
+
+.clue-card.collected {
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(39, 174, 96, .15)
+}
+
+.clue-card.collected::after {
+    content: '✓ COLLECTED';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(39, 174, 96, .15);
+    color: var(--green);
+    text-align: center;
+    font-size: .65rem;
+    padding: 3px;
+    letter-spacing: 2px
+}
+
+.clue-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px
+}
+
+.clue-card h4 {
+    font-size: .85rem;
+    color: var(--gold);
+    margin-bottom: 4px
+}
+
+.clue-card p {
+    font-size: .75rem;
+    color: var(--dim);
+    line-height: 1.5
+}
+
+@keyframes clueReveal {
+    0% {
+        transform: scale(.8);
+        opacity: 0
+    }
+
+    60% {
+        transform: scale(1.05)
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+.clue-card.reveal {
+    animation: clueReveal .4s ease
+}
+
+.suspect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px
+}
+
+.suspect-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    transition: .2s
+}
+
+.suspect-card:hover {
+    border-color: var(--accent)
+}
+
+.suspect-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 10px;
+    border: 2px solid var(--border)
+}
+
+.suspect-name {
+    font-family: 'Special Elite', serif;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 4px
+}
+
+.suspect-role {
+    font-size: .75rem;
+    color: var(--dim);
+    margin-bottom: 12px
+}
+
+.suspicion-bar {
+    background: var(--border);
+    border-radius: 10px;
+    height: 5px;
+    margin: 8px 0 12px
+}
+
+.suspicion-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--red);
+    transition: width .5s
+}
+
+#interrogation-view {
+    display: none
+}
+
+.dialogue-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    min-height: 100px
+}
+
+.dialogue-speaker {
+    font-family: 'Special Elite', serif;
+    color: var(--gold);
+    font-size: .85rem;
+    margin-bottom: 8px
+}
+
+.dialogue-text {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: .9rem
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.choice-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: 'Courier Prime', monospace;
+    font-size: .85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s
+}
+
+.choice-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 168, 76, .05)
+}
+
+.accusation-panel {
+    background: var(--card);
+    border: 2px solid var(--red);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center
+}
+
+.accusation-panel h3 {
+    font-family: 'Special Elite', serif;
+    color: var(--red);
+    font-size: 1.3rem;
+    margin-bottom: 12px
+}
+
+#result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .85);
+    z-index: 500;
+    align-items: center;
+    justify-content: center
+}
+
+#result-overlay.show {
+    display: flex
+}
+
+.result-box {
+    background: var(--panel);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 36px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: fadeIn .4s ease
+}
+
+.result-box h2 {
+    font-family: 'Special Elite', serif;
+    font-size: 2rem;
+    margin-bottom: 12px
+}
+
+.result-box.win h2 {
+    color: var(--green)
+}
+
+.result-box.lose h2 {
+    color: var(--red)
+}
+
+.result-score {
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 16px 0
+}
+
+.result-box p {
+    color: var(--dim);
+    font-size: .9rem;
+    line-height: 1.6;
+    margin-bottom: 20px
+}
+
+.lb-table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+.lb-table th {
+    color: var(--gold);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: .8rem;
+    letter-spacing: 1px
+}
+
+.lb-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(46, 42, 58, .5);
+    font-size: .85rem;
+    color: var(--text)
+}
+
+.lb-table tr:hover td {
+    background: rgba(201, 168, 76, .03)
+}
+
+.rank-badge {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: .75rem;
+    font-weight: 700
+}
+
+.rank-1 {
+    background: var(--gold);
+    color: #0c0b0e
+}
+
+.rank-2 {
+    background: #9e9e9e;
+    color: #0c0b0e
+}
+
+.rank-3 {
+    background: #cd7f32;
+    color: #0c0b0e
+}
+
+.tier-badge {
+    font-size: .7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 1px
+}
+
+.tier-Detective {
+    background: rgba(139, 92, 246, .2);
+    color: #8b5cf6;
+    border: 1px solid #8b5cf6
+}
+
+.tier-Inspector {
+    background: rgba(201, 168, 76, .2);
+    color: var(--gold);
+    border: 1px solid var(--gold)
+}
+
+.tier-Rookie {
+    background: rgba(122, 112, 96, .2);
+    color: var(--dim);
+    border: 1px solid var(--dim)
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--dim);
+    font-size: .9rem
+}
+
+.forum-post {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px
+}
+
+.post-meta {
+    font-size: .75rem;
+    color: var(--dim);
+    margin-bottom: 8px
+}
+
+.post-text {
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--text)
+}
+
+.forum-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Courier Prime', monospace;
+    font-size: .875rem;
+    padding: 12px;
+    resize: vertical;
+    min-height: 80px
+}
+
+.forum-input:focus {
+    outline: none;
+    border-color: var(--gold)
+}
+
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-size: .85rem;
+    color: var(--gold);
+    z-index: 1000;
+    transform: translateY(100px);
+    transition: .3s;
+    opacity: 0
+}
+
+#toast.show {
+    transform: none;
+    opacity: 1
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0
+}
+
+select,
+input[type=text] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Courier Prime', monospace;
+    font-size: .85rem;
+    padding: 8px 12px;
+    border-radius: 4px
+}
+
+select {
+    cursor: pointer
+}
+
+select:focus,
+input[type=text]:focus {
+    outline: none;
+    border-color: var(--gold)
+}
+
+input[type=text] {
+    width: 100%
+}
+
+.mt8 {
+    margin-top: 8px
+}
+
+.mt16 {
+    margin-top: 16px
+}
